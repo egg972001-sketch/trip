@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko" class=""><head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포항 당일치기 패스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, warm but tidy
+   IDEA a day pass for Yeosu: one ticket that holds the whole day, stop by stop
+   PICTURE dusk over Yeosu harbour: Dolsan bridge, the sea cable car, the sun at 17:18
+   COLOUR white ground, deep harbour blue fields, camellia red accent, sunset orange support
+   TYPE Gothic A1 800 for titles and times + Noto Sans KR
+   LAYOUT scene band on top, course switch, then the schedule as a list with large hanging times; phone: bottom tab bar */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0c1f33;--mut:#4f6276;--sea:#0b4f8a;--sea2:#e6f0f9;--red:#d62839;--sun:#ff8a1f;--line:#d5e0ea;--card:#ffffff;--hi:#0b4f8a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#06182a;--ink:#e8f0f8;--mut:#9fb3c8;--sea:#0e3b66;--sea2:#0c2740;--red:#ff5c6c;--sun:#ffa14d;--line:#1d3a57;--card:#0a2238;--hi:#8cc4ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#06182a;--ink:#e8f0f8;--mut:#9fb3c8;--sea:#0e3b66;--sea2:#0c2740;--red:#ff5c6c;--sun:#ffa14d;--line:#1d3a57;--card:#0a2238;--hi:#8cc4ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:hidden;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.t{font-family:"Gothic A1","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.1}
+a{color:var(--hi)}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+html:not(.js) section.view{display:block;border-top:8px solid var(--sea2)}
+html:not(.js) .tabs,html:not(.js) .seg,html:not(.js) .filter,html:not(.js) .ctrl input[type=range],html:not(.js) .tog,html:not(.js) .reset,html:not(.js) .opt,html:not(.js) .done{display:none}
+html:not(.js) body{padding-bottom:24px}
+html:not(.js) .total .rows{display:grid}
+html:not(.js) .total{position:static}
+.nojs{display:none}html:not(.js) .nojs{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:#fff}
+.hero .wrap{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:12px;display:grid;gap:4px}
+.hero h1{margin:0;font-size:clamp(26px,5.5vw,40px);font-weight:800}
+.hero p{margin:0;color:#cfe3f5;font-size:14.5px}
+.meta{display:flex;gap:6px;margin:8px calc(-1*max(16px,4vw)) 0;padding:0 max(16px,4vw) 2px;overflow-x:auto;scrollbar-width:none}
+.meta::-webkit-scrollbar{display:none}
+.chip{flex:none;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 11px;font-size:13.5px;white-space:nowrap}
+.scene{display:block;width:100%;height:clamp(96px,17vw,170px);background:#173f6b}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>포항 당일치기 패스</h1>
+    <p>12월 11일 금요일 · 평택 → 세종 → 포항 왕복</p>
+    <div class="meta">
+      <span class="chip">일몰 약 17:10(추정)</span>
+      <span class="chip">세종 픽업 08:00</span><span class="chip">포항 도착 11:00</span>
+      <span class="chip">포항 출발 18:30</span>
+      <span class="chip" id="dday">12/11 출발</span>
+    </div>
+  </div>
+  <svg class="scene" viewBox="0 0 800 160" preserveAspectRatio="xMidYMid slice" aria-label="환호공원 언덕 위 스페이스워크와 바다 위 영일대 해상누각, 해 질 녘 그림">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3a66"></stop><stop offset=".6" stop-color="#b9607a"></stop><stop offset="1" stop-color="#f0a36b"></stop></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4f86"></stop><stop offset="1" stop-color="#0b2b50"></stop></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"></stop><stop offset="1" stop-color="#ffd59a" stop-opacity="0"></stop></radialGradient>
+    </defs>
+    <rect width="800" height="110" fill="url(#sky)"></rect>
+    <circle cx="90" cy="96" r="70" fill="url(#glow)"></circle>
+    <path d="M0 110 C60 70 150 46 250 60 C320 70 360 96 400 110Z" fill="#253a5e"></path>
+    <path d="M0 110 C80 88 170 84 260 98 L300 110Z" fill="#1b2c4a"></path>
+    <g fill="none" stroke="#e8f0f8" stroke-width="3" stroke-linecap="round"><path d="M140 66 C160 26 214 22 228 52 C240 78 280 84 292 58 C304 32 348 36 344 66 C340 90 296 94 282 76"></path></g>
+    <g fill="#fff1c4"><circle cx="150" cy="48" r="2"></circle><circle cx="184" cy="30" r="2"></circle><circle cx="220" cy="38" r="2"></circle><circle cx="252" cy="78" r="2"></circle><circle cx="292" cy="58" r="2"></circle><circle cx="324" cy="38" r="2"></circle><circle cx="344" cy="66" r="2"></circle><circle cx="306" cy="88" r="2"></circle></g>
+    <rect y="108" width="800" height="52" fill="url(#sea)"></rect>
+    <g fill="#14243f"><rect x="690" y="92" width="10" height="18"></rect><rect x="704" y="84" width="7" height="26"></rect><rect x="716" y="96" width="30" height="14"></rect><rect x="752" y="88" width="9" height="22"></rect><rect x="766" y="98" width="34" height="12"></rect></g>
+    <g fill="#ffcf7a"><circle cx="694" cy="96" r="1.4"></circle><circle cx="707" cy="90" r="1.4"></circle><circle cx="726" cy="101" r="1.4"></circle><circle cx="740" cy="101" r="1.4"></circle><circle cx="756" cy="94" r="1.4"></circle><circle cx="778" cy="103" r="1.4"></circle></g>
+    <rect x="452" y="118" width="120" height="3" fill="#0f2340"></rect>
+    <g fill="#0f2340"><rect x="560" y="104" width="4" height="18"></rect><rect x="600" y="104" width="4" height="18"></rect><rect x="556" y="104" width="52" height="4"></rect><path d="M548 104 L582 88 L616 104Z"></path></g>
+    <g fill="#ffd27a"><rect x="566" y="109" width="5" height="7" rx="1"></rect><rect x="576" y="109" width="5" height="7" rx="1"></rect><rect x="586" y="109" width="5" height="7" rx="1"></rect><rect x="594" y="109" width="5" height="7" rx="1"></rect></g>
+    <g fill="#ffd27a" opacity=".5"><rect x="562" y="128" width="44" height="2.5" rx="1.2"></rect><rect x="572" y="138" width="24" height="2.5" rx="1.2"></rect></g>
+  </svg>
+</header>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{background:none;border:0;min-height:58px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer;border-top:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--red);border-top-color:var(--red)}
+.tabs button:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+@media(min-width:760px){body{padding-bottom:0}.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:0 max(16px,calc(50vw - 490px))}.tabs button{border-top:0;border-bottom:3px solid transparent;font-size:15px}.tabs button[aria-selected=true]{border-bottom-color:var(--red)}}
+section.view{display:none;padding:20px 0 34px}section.view.on{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(24px,4.5vw,32px);margin:0 0 6px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 16px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+<style>.jump{gap:6px;padding:10px max(16px,4vw);overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line)}html:not(.js) .jump{display:flex}.jump a{flex:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px;font-weight:700}</style>
+<nav class="nojs jump" aria-label="바로 가기"><a href="#v-course">코스</a><a href="#v-food">맛집</a><a href="#v-money">예산</a><a href="#v-plan-b">대안</a><a href="#v-check">준비</a></nav>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-v="course" id="t-course" aria-selected="true">코스</button>
+  <button role="tab" data-v="food" id="t-food" aria-selected="false">맛집</button>
+  <button role="tab" data-v="money" id="t-money" aria-selected="false">예산</button>
+  <button role="tab" data-v="plan-b" id="t-planb" aria-selected="false">대안</button>
+  <button role="tab" data-v="check" id="t-check" aria-selected="false">준비</button>
+</nav>
+
+<main class="wrap">
+
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--sea2);padding:5px;border-radius:14px;margin:4px 0 14px}
+.seg button{border:0;background:none;border-radius:10px;min-height:52px;padding:6px 2px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3;white-space:nowrap;transition:background .15s}
+.seg button small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.seg .s{display:none}
+@media(max-width:420px){.seg{gap:4px;padding:4px}.seg .l{display:none}.seg .s{display:inline}.seg button{font-size:14px}}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);color:var(--hi)}
+.why{background:var(--sea2);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.why b{color:var(--red)}
+.why ul{margin:6px 0 0;padding-left:20px}
+.stops{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);position:relative}
+.stop .tm{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:20px;line-height:1.1;white-space:nowrap;color:var(--hi)}
+.stop .tm small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.stop.move .tm{font-size:16px;color:var(--mut)}
+.stop h3{margin:0 0 3px;font-size:18px;font-weight:700}
+.stop p{margin:0}
+.stop .tip{font-size:14px;color:var(--mut);margin-top:4px}
+.stop.sunset h3::after{content:"일몰";margin-left:8px;font-size:12px;background:var(--sun);color:#3a1600;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.stop.key .tm{color:var(--red)}
+.stop.move h3{font-size:15px;font-weight:500;color:var(--mut)}
+.done{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--mut);cursor:pointer;min-height:36px;padding-right:8px}
+.done input{width:20px;height:20px;accent-color:var(--red)}
+.stop.ok h3,.stop.ok p{opacity:.5}
+.drive{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin:18px 0 0}
+.drive div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.drive b{display:block;font-family:"Gothic A1",sans-serif;font-size:19px;white-space:nowrap}
+.drive span{font-size:13px;color:var(--mut)}
+.navl{margin:0;padding-left:22px;display:grid;gap:8px}
+.navl li{padding-left:4px}
+.navl b{display:block;font-size:16px}
+.navl span{font-size:14px;color:var(--mut)}
+</style>
+<section class="view on" id="v-course" role="tabpanel" aria-labelledby="t-course">
+  <h2>오늘의 코스</h2>
+  <p class="lead">세 코스 모두 죽도시장~영일대~환호공원 권역 안에서 움직여요. 이동시간은 실시간 길찾기가 아닌 거리 기반 추정이에요.</p>
+  <div class="seg" id="seg"><button type="button" data-c="2" aria-pressed="true"><span class="l">② 바다·카페·사진</span><span class="s">② 바다·사진</span><small>추천 · 18:30 출발</small></button><button type="button" data-c="1" aria-pressed="false"><span class="l">① 맛집·시장</span><span class="s">① 맛집</span><small>18:30 출발</small></button><button type="button" data-c="3" aria-pressed="false"><span class="l">③ 여유·실내</span><span class="s">③ 여유</span><small>걷기 최소 · 18:15 출발</small></button></div>
+  <div class="why" id="why"><b>가장 추천.</b> 따뜻한 곰탕으로 시작해 스페이스워크·해상스카이워크에서 사진, 오션뷰 카페에서 1시간 반 쉬고, 해 질 녘 영일대 산책 뒤 물회로 마무리해요.<ul><li>점심 곰탕, 저녁 물회로 메뉴와 온도가 달라요.</li><li>카페(실내)와 산책(야외)을 번갈아 넣어 겨울에도 덜 지쳐요.</li><li>헤이안·환여횟집·영일대 해변이 서로 가까워 오후엔 운전이 거의 없어요.</li></ul></div>
+  <ol class="stops" id="stops"><li class="stop key"><div class="tm">11:00<small>~12:00</small></div><div><h3>죽도시장 평남식당</h3><p>소머리곰탕 2그릇. 수란이 들어간 맑은 국물, 따뜻한 첫 끼</p><div class="tip">식당은 주차 불가 → 시장 공영주차장. 14:00 준비시간 전이라 여유</div><label class="done"><input type="checkbox" data-d="2-0"> 다녀왔어요</label></div></li><li class="stop "><div class="tm">12:00<small>~12:30</small></div><div><h3>죽도시장 구경</h3><p>어시장 대게·과메기 골목 구경, 간식 하나 나눠 먹기</p><div class="tip">저녁을 위해 간식은 조금만</div><label class="done"><input type="checkbox" data-d="2-1"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">12:30</div><div><h3>환호공원 주차장으로</h3><div class="tip">차로 15~20분(추정). 무료</div></div></li><li class="stop key"><div class="tm">12:50<small>~14:10</small></div><div><h3>스페이스워크</h3><p>트랙 걷기, 영일만·시내 전망, 커플 사진</p><div class="tip">동절기 평일 10:00~17:00. 비·강풍이면 출입 통제</div><label class="done"><input type="checkbox" data-d="2-3"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">14:10</div><div><h3>해상스카이워크로</h3><div class="tip">차로 약 5분</div></div></li><li class="stop "><div class="tm">14:20<small>~15:00</small></div><div><h3>포항 해상스카이워크</h3><p>바다 위 463m 산책로, 바다 배경 사진</p><div class="tip">입장·주차 무료. 바람이 세면 짧게</div><label class="done"><input type="checkbox" data-d="2-5"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">15:00</div><div><h3>영일대 헤이안으로</h3><div class="tip">차로 10~15분(추정)</div></div></li><li class="stop key"><div class="tm">15:15<small>~16:45</small></div><div><h3>헤이안</h3><p>오션뷰 창가에서 따뜻한 음료와 빵, 루프탑 사진</p><div class="tip">무료 주차. 3층 테라스·4층 루프탑은 노키즈</div><label class="done"><input type="checkbox" data-d="2-7"> 다녀왔어요</label></div></li><li class="stop sunset"><div class="tm">16:45<small>~17:35</small></div><div><h3>영일대해수욕장 → 해상누각</h3><p>해변 산책, 일몰 뒤 누각 조명이 켜지는 시간</p><div class="tip">일몰 약 17:10(추정). 해는 바다가 아닌 시내 쪽으로 져요</div><label class="done"><input type="checkbox" data-d="2-8"> 다녀왔어요</label></div></li><li class="stop key"><div class="tm">17:35<small>~18:25</small></div><div><h3>환여횟집</h3><p>물회 2인(매운탕·공기밥 포함). 날것이 싫으면 영일대한티재 뚝배기로</p><div class="tip">주차 가능. 주문 마감 19:20</div><label class="done"><input type="checkbox" data-d="2-9"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">18:30</div><div><h3>출발</h3><div class="tip">영일대에서 포항IC 방향</div></div></li></ol>
+  <div class="nojs" id="alls"><h3 style="margin:30px 0 4px;font-size:22px">① 맛집·시장 코스</h3><p class="lead" style="margin:0 0 8px">평택 도착 22:45 전후</p><div class="why"><b>먹는 게 우선이라면.</b> 죽도시장에서 대게나 회로 든든한 점심, 영일대 디저트 카페, 저녁은 따뜻한 해물뚝배기로 바꿔요.<ul><li>대게는 시가라 가장 비싼 코스예요. 가게에서 마리·무게당 가격과 상차림비를 먼저 확인하세요.</li><li>점심이 무거워 디저트는 1개만 나눠 먹는 양으로 잡았어요.</li></ul></div><ol class="stops"><li class="stop "><div class="tm">11:00<small>~11:40</small></div><div><h3>죽도시장 어시장</h3><p>대게·회·과메기 골목 구경, 시세 물어보기</p><div class="tip">시장 공영주차장(위치·요금 미확인)</div><label class="done"><input type="checkbox" data-d="1-0"> 다녀왔어요</label></div></li><li class="stop key"><div class="tm">11:40<small>~12:50</small></div><div><h3>죽도시장 대게·회 식당</h3><p>대게찜 1~2마리 나눠 먹기. 날것이 괜찮으면 과메기 한 접시 추가</p><div class="tip">시가. 상차림비 별도인지 확인</div><label class="done"><input type="checkbox" data-d="1-1"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">12:50</div><div><h3>환호공원 주차장으로</h3><div class="tip">15~20분(추정)</div></div></li><li class="stop key"><div class="tm">13:10<small>~14:20</small></div><div><h3>스페이스워크</h3><p>소화 겸 트랙 걷기, 전망 사진</p><div class="tip">동절기 평일 17:00까지</div><label class="done"><input type="checkbox" data-d="1-3"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">14:20</div><div><h3>영일대로</h3><div class="tip">10~15분(추정). 카페 앞 공영주차장</div></div></li><li class="stop "><div class="tm">14:35<small>~16:00</small></div><div><h3>팜테이블 영일대점</h3><p>수플레 팬케이크나 더치베이비 1개 나눠 먹기, 바다 보며 쉬기</p><div class="tip">영업시간 미확인</div><label class="done"><input type="checkbox" data-d="1-5"> 다녀왔어요</label></div></li><li class="stop sunset"><div class="tm">16:00<small>~17:20</small></div><div><h3>영일대해수욕장·해상누각</h3><p>해변 산책, 조명이 켜지는 누각 사진</p><div class="tip">일몰 약 17:10(추정)</div><label class="done"><input type="checkbox" data-d="1-6"> 다녀왔어요</label></div></li><li class="stop key"><div class="tm">17:30<small>~18:25</small></div><div><h3>영일대한티재</h3><p>전복해물뚝배기나 해물순두부와보쌈. 따뜻한 저녁</p><div class="tip">금요일 17:00 재오픈(예약 사이트 기준). 주소 확인 필요</div><label class="done"><input type="checkbox" data-d="1-7"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">18:30</div><div><h3>출발</h3></div></li></ol><h3 style="margin:30px 0 4px;font-size:22px">③ 여유·실내 코스</h3><p class="lead" style="margin:0 0 8px">평택 도착 22:30 전후</p><div class="why"><b>운전 피로가 걱정되면.</b> 물회 점심 뒤 오션뷰 카페에서 2시간 쉬고, 계단은 원하는 만큼만, 해 질 녘은 실내 전망대에서 봐요.<ul><li>걷는 구간이 가장 짧고 실내 시간이 가장 길어요.</li><li>죽도시장에서 곰탕으로 마무리하면 포항IC가 가까워요.</li></ul></div><ol class="stops"><li class="stop key"><div class="tm">11:00<small>~12:20</small></div><div><h3>환여횟집</h3><p>물회 2인(매운탕 포함)</p><div class="tip">주차 가능. 오전 준비시간 10:20~11:00라 11시 이후 입장</div><label class="done"><input type="checkbox" data-d="3-0"> 다녀왔어요</label></div></li><li class="stop key"><div class="tm">12:20<small>~14:20</small></div><div><h3>헤이안</h3><p>창가에서 2시간 쉬기, 빵과 따뜻한 음료</p><div class="tip">환여횟집과 같은 해안로라 가까워요. 무료 주차</div><label class="done"><input type="checkbox" data-d="3-1"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">14:20</div><div><h3>환호공원 주차장으로</h3><div class="tip">10분 안팎(추정)</div></div></li><li class="stop "><div class="tm">14:35<small>~15:20</small></div><div><h3>스페이스워크 아래</h3><p>트랙은 아래에서 사진만, 원하면 일부만 오르기</p><div class="tip">계단 717개라 다 오를 필요 없어요</div><label class="done"><input type="checkbox" data-d="3-3"> 다녀왔어요</label></div></li><li class="stop "><div class="tm">15:20<small>~15:55</small></div><div><h3>포항 해상스카이워크</h3><p>평지라 걷기 편한 바다 위 산책</p><div class="tip">주차장 바로 앞</div><label class="done"><input type="checkbox" data-d="3-4"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">16:00</div><div><h3>송도 쪽으로</h3><div class="tip">20분 안팎(추정)</div></div></li><li class="stop sunset"><div class="tm">16:20<small>~17:15</small></div><div><h3>해오름대교 전망대</h3><p>3층 실내 전망대에서 바다와 해 질 녘 하늘</p><div class="tip">무료. 2026년 9월부터 09:00~22:00(12월 유지 여부 확인)</div><label class="done"><input type="checkbox" data-d="3-6"> 다녀왔어요</label></div></li><li class="stop key"><div class="tm">17:25<small>~18:05</small></div><div><h3>죽도시장 평남식당 or 장기식당</h3><p>소머리곰탕으로 따뜻하게 마무리</p><div class="tip">평남식당 주문 마감 18:40. 시장 공영주차장</div><label class="done"><input type="checkbox" data-d="3-7"> 다녀왔어요</label></div></li><li class="stop move"><div class="tm">18:15</div><div><h3>출발</h3><div class="tip">포항IC가 가까워요</div></div></li></ol></div>
+  <h3 style="margin:26px 0 0;font-size:20px">왕복 운전</h3>
+  <div class="drive" id="drive"><div><span>평택 출발</span><b>06:50</b><span>세종까지 약 1시간</span></div><div><span>세종 픽업</span><b>07:50~08:00</b><span>위치 따라 ±15~20분</span></div><div><span>포항 도착</span><b>11:00</b><span>휴게소 20분 포함</span></div><div><span>포항 출발</span><b>18:30</b><span>저녁은 포항에서</span></div><div><span>세종 도착</span><b>21:40 전후</b><span>휴게소 25분 포함</span></div><div><span>평택 도착</span><b>22:45 전후</b><span>운전 약 7시간</span></div></div>
+  <p class="note">세종–포항 약 223km, 주행 약 2시간 30분은 rome2rio 거리 기준 추정이에요. 세종 픽업 위치(조치원·신도심 등)에 따라 15~20분 달라질 수 있어요.</p>
+  <h3 style="margin:26px 0 4px;font-size:20px">내비 입력 순서 (② 추천 코스)</h3><p class="note" style="margin:0 0 8px">이름을 누르면 네이버 지도 검색이 열려요.</p><ol class="navl"><li><b><a href="https://map.naver.com/p/search/%ED%8F%AC%ED%95%AD%20%ED%8F%89%EB%82%A8%EC%8B%9D%EB%8B%B9%20%EC%A3%BD%EB%8F%84%EC%8B%9C%EC%9E%A5">평남식당</a></b><span>죽도시장3길 9-16 · 도착 후 가까운 죽도시장 공영주차장에 주차</span></li><li><b><a href="https://map.naver.com/p/search/%ED%99%98%ED%98%B8%EA%B3%B5%EC%9B%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5">환호공원 주차장</a></b><span>환호공원길 30 · 무료</span></li><li><b><a href="https://map.naver.com/p/search/%ED%8F%AC%ED%95%AD%20%ED%95%B4%EC%83%81%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%8C%ED%81%AC">포항 해상스카이워크</a></b><span>해안로 518 · 무료 주차</span></li><li><b><a href="https://map.naver.com/p/search/%ED%97%A4%EC%9D%B4%EC%95%88%20%ED%8F%AC%ED%95%AD">헤이안</a></b><span>해안로 219 · 무료 주차</span></li><li><b><a href="https://map.naver.com/p/search/%ED%99%98%EC%97%AC%ED%9A%9F%EC%A7%91%20%ED%8F%AC%ED%95%AD">환여횟집</a></b><span>해안로 189-1 · 주차 가능</span></li><li><b>세종 픽업 주소 → 평택 집</b><span>귀갓길</span></li></ol>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);display:grid;gap:6px;align-content:start}
+.card h3{margin:0;font-size:18px}
+.card .kind{font-size:13px;color:var(--mut)}
+.card dl{margin:0;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:3px 8px;font-size:14px}
+.card dt{color:var(--mut)}
+.card dd{margin:0}
+.card .why2{font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.flag{font-size:12px;background:var(--sea2);border-radius:6px;padding:1px 6px;color:var(--mut);white-space:nowrap}
+.crab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.crab div{border-radius:14px;padding:12px 14px;color:#fff}
+.crab div:first-child{background:#c81f30}.crab div:last-child{background:var(--sea)}
+.crab b{font-family:"Gothic A1",sans-serif;font-size:19px;display:block}
+.crab span{font-size:14px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.filter button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font-size:14px}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="view" id="v-food" role="tabpanel" aria-labelledby="t-food">
+  <h2>맛집·카페</h2>
+  <p class="lead">메뉴, 가격, 주차, 대기, 동선을 함께 봤어요. 운영시간은 2025~2026년 등록 정보라 12월 11일에도 같은지는 확인이 필요해요.</p>
+  <div class="crab">
+    <div><b>날것이 싫다면</b><span>물회 대신 영일대한티재 전복해물뚝배기나 해물순두부. 대게도 쪄서 나오는 익힌 음식이에요.</span></div>
+    <div><b>과메기가 싫다면</b><span>12월 제철이지만 꼭 먹을 필요는 없어요. 시장에선 구경만 하고 따뜻한 소머리곰탕으로.</span></div>
+  </div>
+  <div class="filter" id="ff"><button type="button" data-f="전체" aria-pressed="true">전체</button><button type="button" data-f="시장" aria-pressed="false">시장</button><button type="button" data-f="물회·회" aria-pressed="false">물회·회</button><button type="button" data-f="한식" aria-pressed="false">한식</button><button type="button" data-f="카페" aria-pressed="false">카페</button></div>
+  <div class="cards" id="cards"><article class="card"><div class="kind">시장 · 죽도시장3길 9-16 <span class="flag">코스 ②③</span></div><h3>평남식당</h3><dl><dt>추천</dt><dd>소머리곰탕 15,000원(기사 기준), 한우수육</dd><dt>2인</dt><dd>약 3만원</dd><dt>영업</dt><dd>화~금 08:00~19:00 · 준비 14:00~15:30 · 주문 마감 18:40 · 월 휴무 (다른 기사엔 준비 14:00~16:00)</dd><dt>주차</dt><dd>불가, 시장 공영주차장</dd></dl><div class="why2">백년가게. 수란 들어간 맑은 곰탕이라 날것을 못 먹어도 OK.</div></article><article class="card"><div class="kind">시장 · 죽도시장3길 9-10 <span class="flag">코스 ③</span></div><h3>장기식당</h3><dl><dt>추천</dt><dd>소머리곰탕, 수육</dd><dt>2인</dt><dd>3만원 안팎 (추정, 가격 미확인)</dd><dt>영업</dt><dd>평일 08:00~20:00 · 준비 14:00~15:00 · 월 휴무</dd><dt>주차</dt><dd>불가</dd></dl><div class="why2">3대째 토렴식 곰탕 노포. 평남식당 대기가 길면 바로 옆.</div></article><article class="card"><div class="kind">시장 · 죽도시장 어시장 일대 <span class="flag">코스 ①</span></div><h3>죽도시장 대게·회</h3><dl><dt>추천</dt><dd>대게찜, 모둠회, 과메기</dd><dt>2인</dt><dd>10~20만원 (추정, 시가)</dd><dt>영업</dt><dd>가게마다 다름</dd><dt>주차</dt><dd>시장 공영주차장</dd></dl><div class="why2">경북 동해안은 12월부터 대게 조업을 시작해요. 연말~2월이 가장 비싼 시기라 가격 확인이 필수.</div></article><article class="card"><div class="kind">물회·회 · 두호동 해안로 189-1 <span class="flag">코스 ②③</span></div><h3>환여횟집</h3><dl><dt>추천</dt><dd>물회 17,000~18,000원 (매운탕·공기밥·사리 포함)</dd><dt>2인</dt><dd>3.4~3.6만원</dd><dt>영업</dt><dd>10:00~20:20 · 준비 10:20~11:00, 15:00~16:00 · 주문 마감 19:20 · 연중무휴</dd><dt>주차</dt><dd>가능</dd></dl><div class="why2">살얼음 육수를 부어 비비는 포항식 물회. 1층 물회, 2층 회.</div></article><article class="card"><div class="kind">물회·회 · 두호동 (영일대 인근) <span class="flag">코스 대안</span></div><h3>마라도회식당</h3><dl><dt>추천</dt><dd>최강달인물회 25,000원 · 일반 물회 17,000원</dd><dt>2인</dt><dd>3.4~5만원</dd><dt>영업</dt><dd>10:30 오픈 (마감 미확인)</dd><dt>주차</dt><dd>미확인</dd></dl><div class="why2">환여횟집 대기가 길 때. 전복·해삼·소라가 들어간 달인물회.</div></article><article class="card"><div class="kind">물회·회 · 환호동 해안로 397 <span class="flag">코스 대안</span></div><h3>바다원해</h3><dl><dt>추천</dt><dd>물회정식 (초밥·튀김·매운탕)</dd><dt>2인</dt><dd>가격 미확인 (비싼 편 리뷰)</dd><dt>영업</dt><dd>21:20 종료 (시작 미확인)</dd><dt>주차</dt><dd>가게 뒤 전용 주차장</dd></dl><div class="why2">전 좌석 오션뷰, 2·3층 단독룸, 밤엔 포스코 야경. 기념일 느낌을 원할 때.</div></article><article class="card"><div class="kind">한식 · 영일대 인근 (주소 확인 필요) <span class="flag">코스 ①</span></div><h3>영일대한티재</h3><dl><dt>추천</dt><dd>전복해물뚝배기 15,000원 · 해물순두부와보쌈 12,000원</dd><dt>2인</dt><dd>2.4~3만원</dd><dt>영업</dt><dd>금 11:00~15:00, 17:00~21:30 · 주문 마감 20:40 (예약 사이트)</dd><dt>주차</dt><dd>미확인</dd></dl><div class="why2">날것·과메기를 안 먹을 때 따뜻한 해물 한 끼.</div></article><article class="card"><div class="kind">카페 · 두호동 해안로 219 <span class="flag">코스 ②③</span></div><h3>헤이안</h3><dl><dt>추천</dt><dd>헤이안 스무디, 라떼, 베이커리</dd><dt>2인</dt><dd>2.5~3.5만원 (추정)</dd><dt>영업</dt><dd>10:00~24:00 · 주문 마감 23:30 · 연중무휴</dd><dt>주차</dt><dd>무료</dd></dl><div class="why2">4층 대형 오션뷰 카페와 루프탑. 3층 테라스·4층은 노키즈.</div></article><article class="card"><div class="kind">카페 · 해안로 211 <span class="flag">코스 ①</span></div><h3>팜테이블 영일대점</h3><dl><dt>추천</dt><dd>수플레 팬케이크, 더치베이비</dd><dt>2인</dt><dd>2.5~3.5만원 (디저트 비싼 편 리뷰)</dd><dt>영업</dt><dd>미확인</dd><dt>주차</dt><dd>카페 앞 공영주차장</dd></dl><div class="why2">디저트 맛집. 대게 점심 뒤 한 접시 나눠 먹기.</div></article></div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:640px){.calc{grid-template-columns:minmax(0,1fr)}.total{order:-1;position:sticky;top:8px;z-index:2}.total .rows{display:none}.total.open .rows{display:grid}.total.open{position:static}}
+.ctrl{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:14px}
+.ctrl label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.ctrl output{font-family:"Gothic A1",sans-serif;font-weight:800;color:var(--red);font-size:17px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt label{display:flex;align-items:center;gap:6px;font-weight:500;min-height:36px}
+.opt input{width:18px;height:18px;accent-color:var(--red)}
+.total{background:var(--sea);color:#fff;border-radius:14px;padding:16px}
+.total .big{font-family:"Gothic A1",sans-serif;font-weight:800;font-size:clamp(30px,6vw,42px);line-height:1.05;white-space:nowrap}
+.total .sub{color:#cfe3f5;font-size:14px}
+.rows{margin-top:12px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:5px}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tog{display:none;margin-top:10px;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer;font-size:14px}
+@media(max-width:640px){.tog{display:inline-block}}
+</style>
+<section class="view" id="v-money" role="tabpanel" aria-labelledby="t-money">
+  <h2>2인 예상 예산</h2>
+  <p class="lead">연비와 기름값을 바꾸면 바로 다시 계산돼요. 범위의 가운데 값으로 보여 줘요.</p><p class="nojs note">파일 미리보기에서는 계산기가 멈춰 있어요. 연비 12km/L, 휘발유 1,680원 기준 금액이에요.</p>
+  <div class="calc">
+    <div class="ctrl">
+      <div class="seg" id="seg2" style="margin:0"><button type="button" data-c="2" aria-pressed="true"><span class="l">② 바다·카페·사진</span><span class="s">② 바다·사진</span><small>추천 · 18:30 출발</small></button><button type="button" data-c="1" aria-pressed="false"><span class="l">① 맛집·시장</span><span class="s">① 맛집</span><small>18:30 출발</small></button><button type="button" data-c="3" aria-pressed="false"><span class="l">③ 여유·실내</span><span class="s">③ 여유</span><small>걷기 최소 · 18:15 출발</small></button></div>
+      <label for="eff">내 차 연비 <output id="effo">12km/L</output><input type="range" id="eff" min="7" max="20" step="0.5" value="12"></label>
+      <label for="fuel">휘발유 가격(원/L) <output id="fuelo">1,680원</output><input type="range" id="fuel" min="1400" max="2000" step="10" value="1680"></label>
+      
+      <p class="note" style="margin:0">거리 620km(평택–세종–포항 왕복 + 포항 시내) 가정. 통행료 약 3.2만원은 추정치예요. 스페이스워크·해상스카이워크는 무료라 입장료는 0원이에요. 기름값은 오늘 시세를 확인하지 않은 가정이에요.</p>
+    </div>
+    <div class="total" id="totc" aria-live="polite">
+      <div class="sub">예상 합계</div>
+      <div class="big" id="tot">약 23.7만원</div>
+      <div class="sub" id="pp">② 바다·카페·사진 코스 · 1인 약 11.8만원</div>
+      <div class="rows" id="rows"><div class="row"><span>식비</span><div class="bar"><i style="width:89.3%"></i></div><b>78,000원</b></div><div class="row"><span>카페·간식</span><div class="bar"><i style="width:43.2%"></i></div><b>38,000원</b></div><div class="row"><span>입장료</span><div class="bar"><i style="width:0.0%"></i></div><b>0원</b></div><div class="row"><span>주차비</span><div class="bar"><i style="width:3.5%"></i></div><b>3,000원</b></div><div class="row"><span>유류비</span><div class="bar"><i style="width:100.0%"></i></div><b>87,000원</b></div><div class="row"><span>통행료</span><div class="bar"><i style="width:36.9%"></i></div><b>32,000원</b></div></div>
+      <button type="button" id="tog" class="tog">항목별 보기</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.alts{display:grid;gap:10px}
+.alt{border-left:4px solid var(--red);background:var(--sea2);border-radius:0 12px 12px 0;padding:12px 14px}
+.alt h3{margin:0 0 4px;font-size:17px}
+.alt p{margin:0;font-size:15px}
+.cut{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:15px}
+.cut span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+</style>
+<section class="view" id="v-plan-b" role="tabpanel" aria-labelledby="t-planb">
+  <h2>대기·날씨 대안</h2>
+  <p class="lead">가장 큰 변수는 바람이에요. 스페이스워크는 비가 오거나 시속 30km 이상 강풍이 불면 출입이 자동으로 막혀요. 동절기 평일은 17:00에 닫아서 해 질 무렵엔 위에 있을 수 없어요.</p>
+  <div class="alts" id="alts"><div class="alt"><h3>비·강풍으로 스페이스워크 통제</h3><p>트랙은 아래에서 사진만 찍고, 해오름대교 전망대 3층 실내 전망대(무료)나 헤이안 창가에서 바다를 봐요.</p></div><div class="alt"><h3>비가 와서 해변 산책이 어려움</h3><p>③ 코스로 바꾸면 실내 시간이 가장 길어요. 누각 야경은 카페 창가나 차 안에서.</p></div><div class="alt"><h3>환여횟집 대기가 김</h3><p>근처 마라도회식당(10:30 오픈)이나 새포항물회(삼호로 65)로.</p></div><div class="alt"><h3>평남식당 대기가 김</h3><p>바로 옆 골목 장기식당(죽도시장3길 9-10)도 소머리곰탕 노포예요.</p></div><div class="alt"><h3>운전 피로가 쌓임</h3><p>해상스카이워크와 시장 구경을 빼고 18:00에 출발하세요. 평택 도착이 22:15 전후로 당겨져요(추정).</p></div><div class="alt"><h3>날것·과메기를 안 먹을 때</h3><p>물회는 영일대한티재 전복해물뚝배기·해물순두부로, 과메기는 대게찜(익힌 음식)이나 곰탕으로.</p></div></div>
+  <div class="cut"><b>밀리면 줄일 순서</b><span>해상스카이워크</span>→<span>시장 구경</span>→<span>카페 시간</span>→<span>출발 18:30 고정</span></div>
+  <p class="note">동해라서 해는 바다가 아니라 시내 쪽 육지 너머로 져요. 일몰은 하늘빛으로, 야경은 해상누각·스카이워크 조명과 포스코 불빛으로 즐기세요.</p>
+  <div class="why" style="margin-top:18px"><b>구룡포·호미곶을 넣는다면</b><ul><li>시내에서 호미곶까지 해안도로로 약 25km예요. 차로 편도 40~50분(추정), 둘러보는 데 1~1.5시간이라 총 2.5~3시간이 더 들어요.</li><li>그만큼 스페이스워크·해상스카이워크·카페를 빼거나, 출발을 21:00 이후로 미뤄 평택 도착이 새벽 1시 가까이 돼요.</li><li>얻는 것은 겨울 과메기 덕장 풍경, 구룡포 일본인가옥거리, 모리국수 같은 따뜻한 국수예요. 이번 당일치기엔 넣지 않는 걸 권해요.</li></ul></div>
+</section>
+
+<style>
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card)}
+.cl input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--red)}
+.cl small{display:block;color:var(--mut);font-size:13.5px}
+.cl input:checked+span{opacity:.5;text-decoration:line-through}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.prog .bar2{flex:1;height:10px;background:var(--sea2);border-radius:5px;overflow:hidden}
+.prog .bar2 i{display:block;height:100%;background:var(--red);transition:width .3s}
+.prog b{white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.reset{margin-top:14px;background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+</style>
+<section class="view" id="v-check" role="tabpanel" aria-labelledby="t-check">
+  <h2>출발 전 준비</h2>
+  <p class="lead">예약·결제는 직접 하세요. 체크 표시는 이 기기 브라우저에만 저장돼요.</p><p class="nojs note">파일 미리보기에서는 체크 표시가 저장되지 않아요.</p>
+  <div class="prog"><div class="bar2"><i id="pbar" style="width: 0%;"></i></div><b id="ptxt">0 / 9</b></div>
+  <ul class="cl" id="cl"><li><label><input type="checkbox" id="ck-wx" data-k="wx"><span>12월 10일 기상청 예보로 비·강풍 확인<small>강풍이면 스페이스워크가 통제될 수 있어요 → ③ 코스</small></span></label></li><li><label><input type="checkbox" id="ck-sw" data-k="sw"><span>스페이스워크 입장 마감 시각 확인<small>동절기 평일 10:00~17:00. 입장 마감 시각은 찾지 못했어요</small></span></label></li><li><label><input type="checkbox" id="ck-crab" data-k="crab"><span>대게 시세·상차림비 확인(① 코스)<small>시가라 가게에서 마리·무게당 가격부터 묻기</small></span></label></li><li><label><input type="checkbox" id="ck-park" data-k="park"><span>죽도시장 공영주차장 위치·요금<small>확인되지 않았어요</small></span></label></li><li><label><input type="checkbox" id="ck-hanti" data-k="hanti"><span>영일대한티재 주소·금요일 영업<small>예약 사이트 기준 금 11:00~15:00, 17:00~21:30</small></span></label></li><li><label><input type="checkbox" id="ck-bridge" data-k="bridge"><span>해오름대교 전망대 12월 운영시간(③ 코스)<small>9월부터 09:00~22:00 연장 기사 기준</small></span></label></li><li><label><input type="checkbox" id="ck-nav" data-k="nav"><span>전날 내비로 금 06:50 출발 예상시간 확인<small>실시간 길찾기는 아직 안 했어요</small></span></label></li><li><label><input type="checkbox" id="ck-pick" data-k="pick"><span>세종 픽업 07:50~08:00 약속<small>픽업 위치에 따라 15~20분 차이</small></span></label></li><li><label><input type="checkbox" id="ck-wear" data-k="wear"><span>방풍 외투, 편한 신발<small>스페이스워크 계단, 해변 바람</small></span></label></li></ul>
+  <button class="reset" id="reset" type="button">체크 모두 지우기</button>
+  <h3 style="margin:24px 0 0;font-size:18px">공식·참고 링크</h3>
+  <div class="links">
+    <a href="https://xn--ok0b236bp0a.com/place/25411">스페이스워크 운영 정보</a>
+    <a href="https://www.koreatimes.co.kr/amp/southkorea/society/20220111/space-walk-emerging-as-popular-tourist-spot-in-pohang">스페이스워크 강풍 통제 기준</a>
+    <a href="https://www.telltrip.com/domestic-travel/pohang-marine-skywalk-glass-floor-walk/">해상스카이워크</a>
+    <a href="https://www.trvlogue.com/ko/pohang-yeongildae-night-view">영일대 야경·주차</a>
+    <a href="https://www.ktriptips.com/kor/food/2629741">평남식당</a>
+    <a href="https://www.ktriptips.com/kor/food/2842477">장기식당</a>
+    <a href="https://www.ktriptips.com/kor/food/403868">환여횟집</a>
+    <a href="https://www.ktriptips.com/kor/food/2834353">헤이안</a>
+    <a href="https://autoreserve.com/es/restaurants/6YmPbWRrg5PWEJ4KGcRc">영일대한티재 영업시간</a>
+    <a href="https://kbmaeil.com/article/20260902500715">해오름대교 전망대</a>
+    <a href="https://www.newsis.com/view/NISX20250312_0003096288">대게 조업 시기</a>
+    <a href="https://www.rome2rio.com/s/Sejong/Pohang">세종–포항 거리</a>
+    <a href="https://www.weather.go.kr">기상청 날씨누리</a>
+    <a href="https://www.ex.co.kr">고속도로 통행료</a>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const C={
+2:{n:'② 바다·카페·사진',s:'추천 · 18:30 출발',dep:'18:30',sej:'21:40',home:'22:45',
+why:'<b>가장 추천.</b> 따뜻한 곰탕으로 시작해 스페이스워크·해상스카이워크에서 사진, 오션뷰 카페에서 1시간 반 쉬고, 해 질 녘 영일대 산책 뒤 물회로 마무리해요.<ul><li>점심 곰탕, 저녁 물회로 메뉴와 온도가 달라요.</li><li>카페(실내)와 산책(야외)을 번갈아 넣어 겨울에도 덜 지쳐요.</li><li>헤이안·환여횟집·영일대 해변이 서로 가까워 오후엔 운전이 거의 없어요.</li></ul>',
+st:[['11:00','12:00','죽도시장 평남식당','소머리곰탕 2그릇. 수란이 들어간 맑은 국물, 따뜻한 첫 끼','식당은 주차 불가 → 시장 공영주차장. 14:00 준비시간 전이라 여유','key'],
+['12:00','12:30','죽도시장 구경','어시장 대게·과메기 골목 구경, 간식 하나 나눠 먹기','저녁을 위해 간식은 조금만'],
+['12:30','','환호공원 주차장으로','','차로 15~20분(추정). 무료','move'],
+['12:50','14:10','스페이스워크','트랙 걷기, 영일만·시내 전망, 커플 사진','동절기 평일 10:00~17:00. 비·강풍이면 출입 통제','key'],
+['14:10','','해상스카이워크로','','차로 약 5분','move'],
+['14:20','15:00','포항 해상스카이워크','바다 위 463m 산책로, 바다 배경 사진','입장·주차 무료. 바람이 세면 짧게'],
+['15:00','','영일대 헤이안으로','','차로 10~15분(추정)','move'],
+['15:15','16:45','헤이안','오션뷰 창가에서 따뜻한 음료와 빵, 루프탑 사진','무료 주차. 3층 테라스·4층 루프탑은 노키즈','key'],
+['16:45','17:35','영일대해수욕장 → 해상누각','해변 산책, 일몰 뒤 누각 조명이 켜지는 시간','일몰 약 17:10(추정). 해는 바다가 아닌 시내 쪽으로 져요','sunset'],
+['17:35','18:25','환여횟집','물회 2인(매운탕·공기밥 포함). 날것이 싫으면 영일대한티재 뚝배기로','주차 가능. 주문 마감 19:20','key'],
+['18:30','','출발','','영일대에서 포항IC 방향','move']]},
+1:{n:'① 맛집·시장',s:'18:30 출발',dep:'18:30',sej:'21:40',home:'22:45',
+why:'<b>먹는 게 우선이라면.</b> 죽도시장에서 대게나 회로 든든한 점심, 영일대 디저트 카페, 저녁은 따뜻한 해물뚝배기로 바꿔요.<ul><li>대게는 시가라 가장 비싼 코스예요. 가게에서 마리·무게당 가격과 상차림비를 먼저 확인하세요.</li><li>점심이 무거워 디저트는 1개만 나눠 먹는 양으로 잡았어요.</li></ul>',
+st:[['11:00','11:40','죽도시장 어시장','대게·회·과메기 골목 구경, 시세 물어보기','시장 공영주차장(위치·요금 미확인)'],
+['11:40','12:50','죽도시장 대게·회 식당','대게찜 1~2마리 나눠 먹기. 날것이 괜찮으면 과메기 한 접시 추가','시가. 상차림비 별도인지 확인','key'],
+['12:50','','환호공원 주차장으로','','15~20분(추정)','move'],
+['13:10','14:20','스페이스워크','소화 겸 트랙 걷기, 전망 사진','동절기 평일 17:00까지','key'],
+['14:20','','영일대로','','10~15분(추정). 카페 앞 공영주차장','move'],
+['14:35','16:00','팜테이블 영일대점','수플레 팬케이크나 더치베이비 1개 나눠 먹기, 바다 보며 쉬기','영업시간 미확인'],
+['16:00','17:20','영일대해수욕장·해상누각','해변 산책, 조명이 켜지는 누각 사진','일몰 약 17:10(추정)','sunset'],
+['17:30','18:25','영일대한티재','전복해물뚝배기나 해물순두부와보쌈. 따뜻한 저녁','금요일 17:00 재오픈(예약 사이트 기준). 주소 확인 필요','key'],
+['18:30','','출발','','','move']]},
+3:{n:'③ 여유·실내',s:'걷기 최소 · 18:15 출발',dep:'18:15',sej:'21:25',home:'22:30',
+why:'<b>운전 피로가 걱정되면.</b> 물회 점심 뒤 오션뷰 카페에서 2시간 쉬고, 계단은 원하는 만큼만, 해 질 녘은 실내 전망대에서 봐요.<ul><li>걷는 구간이 가장 짧고 실내 시간이 가장 길어요.</li><li>죽도시장에서 곰탕으로 마무리하면 포항IC가 가까워요.</li></ul>',
+st:[['11:00','12:20','환여횟집','물회 2인(매운탕 포함)','주차 가능. 오전 준비시간 10:20~11:00라 11시 이후 입장','key'],
+['12:20','14:20','헤이안','창가에서 2시간 쉬기, 빵과 따뜻한 음료','환여횟집과 같은 해안로라 가까워요. 무료 주차','key'],
+['14:20','','환호공원 주차장으로','','10분 안팎(추정)','move'],
+['14:35','15:20','스페이스워크 아래','트랙은 아래에서 사진만, 원하면 일부만 오르기','계단 717개라 다 오를 필요 없어요'],
+['15:20','15:55','포항 해상스카이워크','평지라 걷기 편한 바다 위 산책','주차장 바로 앞'],
+['16:00','','송도 쪽으로','','20분 안팎(추정)','move'],
+['16:20','17:15','해오름대교 전망대','3층 실내 전망대에서 바다와 해 질 녘 하늘','무료. 2026년 9월부터 09:00~22:00(12월 유지 여부 확인)','sunset'],
+['17:25','18:05','죽도시장 평남식당 or 장기식당','소머리곰탕으로 따뜻하게 마무리','평남식당 주문 마감 18:40. 시장 공영주차장','key'],
+['18:15','','출발','','포항IC가 가까워요','move']]}};
+
+const P=[
+{n:'평남식당',k:'시장',a:'죽도시장3길 9-16',m:'소머리곰탕 15,000원(기사 기준), 한우수육',c:'약 3만원',h:'화~금 08:00~19:00 · 준비 14:00~15:30 · 주문 마감 18:40 · 월 휴무 (다른 기사엔 준비 14:00~16:00)',p:'불가, 시장 공영주차장',w:'백년가게. 수란 들어간 맑은 곰탕이라 날것을 못 먹어도 OK.',x:'②③'},
+{n:'장기식당',k:'시장',a:'죽도시장3길 9-10',m:'소머리곰탕, 수육',c:'3만원 안팎 (추정, 가격 미확인)',h:'평일 08:00~20:00 · 준비 14:00~15:00 · 월 휴무',p:'불가',w:'3대째 토렴식 곰탕 노포. 평남식당 대기가 길면 바로 옆.',x:'③'},
+{n:'죽도시장 대게·회',k:'시장',a:'죽도시장 어시장 일대',m:'대게찜, 모둠회, 과메기',c:'10~20만원 (추정, 시가)',h:'가게마다 다름',p:'시장 공영주차장',w:'경북 동해안은 12월부터 대게 조업을 시작해요. 연말~2월이 가장 비싼 시기라 가격 확인이 필수.',x:'①'},
+{n:'환여횟집',k:'물회·회',a:'두호동 해안로 189-1',m:'물회 17,000~18,000원 (매운탕·공기밥·사리 포함)',c:'3.4~3.6만원',h:'10:00~20:20 · 준비 10:20~11:00, 15:00~16:00 · 주문 마감 19:20 · 연중무휴',p:'가능',w:'살얼음 육수를 부어 비비는 포항식 물회. 1층 물회, 2층 회.',x:'②③'},
+{n:'마라도회식당',k:'물회·회',a:'두호동 (영일대 인근)',m:'최강달인물회 25,000원 · 일반 물회 17,000원',c:'3.4~5만원',h:'10:30 오픈 (마감 미확인)',p:'미확인',w:'환여횟집 대기가 길 때. 전복·해삼·소라가 들어간 달인물회.',x:'대안'},
+{n:'바다원해',k:'물회·회',a:'환호동 해안로 397',m:'물회정식 (초밥·튀김·매운탕)',c:'가격 미확인 (비싼 편 리뷰)',h:'21:20 종료 (시작 미확인)',p:'가게 뒤 전용 주차장',w:'전 좌석 오션뷰, 2·3층 단독룸, 밤엔 포스코 야경. 기념일 느낌을 원할 때.',x:'대안'},
+{n:'영일대한티재',k:'한식',a:'영일대 인근 (주소 확인 필요)',m:'전복해물뚝배기 15,000원 · 해물순두부와보쌈 12,000원',c:'2.4~3만원',h:'금 11:00~15:00, 17:00~21:30 · 주문 마감 20:40 (예약 사이트)',p:'미확인',w:'날것·과메기를 안 먹을 때 따뜻한 해물 한 끼.',x:'①'},
+{n:'헤이안',k:'카페',a:'두호동 해안로 219',m:'헤이안 스무디, 라떼, 베이커리',c:'2.5~3.5만원 (추정)',h:'10:00~24:00 · 주문 마감 23:30 · 연중무휴',p:'무료',w:'4층 대형 오션뷰 카페와 루프탑. 3층 테라스·4층은 노키즈.',x:'②③'},
+{n:'팜테이블 영일대점',k:'카페',a:'해안로 211',m:'수플레 팬케이크, 더치베이비',c:'2.5~3.5만원 (디저트 비싼 편 리뷰)',h:'미확인',p:'카페 앞 공영주차장',w:'디저트 맛집. 대게 점심 뒤 한 접시 나눠 먹기.',x:'①'}];
+
+const A=[
+['비·강풍으로 스페이스워크 통제','트랙은 아래에서 사진만 찍고, 해오름대교 전망대 3층 실내 전망대(무료)나 헤이안 창가에서 바다를 봐요.'],
+['비가 와서 해변 산책이 어려움','③ 코스로 바꾸면 실내 시간이 가장 길어요. 누각 야경은 카페 창가나 차 안에서.'],
+['환여횟집 대기가 김','근처 마라도회식당(10:30 오픈)이나 새포항물회(삼호로 65)로.'],
+['평남식당 대기가 김','바로 옆 골목 장기식당(죽도시장3길 9-10)도 소머리곰탕 노포예요.'],
+['운전 피로가 쌓임','해상스카이워크와 시장 구경을 빼고 18:00에 출발하세요. 평택 도착이 22:15 전후로 당겨져요(추정).'],
+['날것·과메기를 안 먹을 때','물회는 영일대한티재 전복해물뚝배기·해물순두부로, 과메기는 대게찜(익힌 음식)이나 곰탕으로.']];
+
+const K=[
+['wx','12월 10일 기상청 예보로 비·강풍 확인','강풍이면 스페이스워크가 통제될 수 있어요 → ③ 코스'],
+['sw','스페이스워크 입장 마감 시각 확인','동절기 평일 10:00~17:00. 입장 마감 시각은 찾지 못했어요'],
+['crab','대게 시세·상차림비 확인(① 코스)','시가라 가게에서 마리·무게당 가격부터 묻기'],
+['park','죽도시장 공영주차장 위치·요금','확인되지 않았어요'],
+['hanti','영일대한티재 주소·금요일 영업','예약 사이트 기준 금 11:00~15:00, 17:00~21:30'],
+['bridge','해오름대교 전망대 12월 운영시간(③ 코스)','9월부터 09:00~22:00 연장 기사 기준'],
+['nav','전날 내비로 금 06:50 출발 예상시간 확인','실시간 길찾기는 아직 안 했어요'],
+['pick','세종 픽업 07:50~08:00 약속','픽업 위치에 따라 15~20분 차이'],
+['wear','방풍 외투, 편한 신발','스페이스워크 계단, 해변 바람']];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('php-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('php-'+k,JSON.stringify(v))}catch(e){}}};
+let cur=store.get('course',2),done=store.get('done',{}),chk=store.get('chk',{}),ff='전체';
+
+const SH={2:'② 바다·사진',1:'① 맛집',3:'③ 여유'};
+const segHtml=()=>[2,1,3].map(k=>`<button type="button" data-c="${k}" aria-pressed="${k==cur}"><span class="l">${C[k].n}</span><span class="s">${SH[k]}</span><small>${C[k].s}</small></button>`).join('');
+
+function renderCourse(){
+  const c=C[cur];$('#seg').innerHTML=segHtml();$('#why').innerHTML=c.why;
+  $('#stops').innerHTML=c.st.map((s,i)=>{const id=cur+'-'+i,ok=done[id];const cls=s[5]||'';const mv=cls.includes('move');
+    return `<li class="stop ${cls}${ok?' ok':''}"><div class="tm">${s[0]}${s[1]?`<small>~${s[1]}</small>`:''}</div><div><h3>${s[2]}</h3>${s[3]?`<p>${s[3]}</p>`:''}${s[4]?`<div class="tip">${s[4]}</div>`:''}${mv?'':`<label class="done"><input type="checkbox" data-d="${id}"${ok?' checked':''}> 다녀왔어요</label>`}</div></li>`}).join('');
+  const d=[['평택 출발','06:50','세종까지 약 1시간'],['세종 픽업','07:50~08:00','위치 따라 ±15~20분'],['포항 도착','11:00','휴게소 20분 포함'],['포항 출발',c.dep,'저녁은 포항에서'],['세종 도착',c.sej+' 전후','휴게소 25분 포함'],['평택 도착',c.home+' 전후','운전 약 7시간']];
+  $('#drive').innerHTML=d.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b><span>${x[2]}</span></div>`).join('');
+}
+function renderFood(){
+  const ks=['전체','시장','물회·회','한식','카페'];
+  $('#ff').innerHTML=ks.map(k=>`<button type="button" data-f="${k}" aria-pressed="${k===ff}">${k}</button>`).join('');
+  $('#cards').innerHTML=P.filter(p=>ff==='전체'||p.k===ff).map(p=>`<article class="card"><div class="kind">${p.k} · ${p.a} <span class="flag">코스 ${p.x}</span></div><h3>${p.n}</h3><dl><dt>추천</dt><dd>${p.m}</dd><dt>2인</dt><dd>${p.c}</dd><dt>영업</dt><dd>${p.h}</dd><dt>주차</dt><dd>${p.p}</dd></dl><div class="why2">${p.w}</div></article>`).join('');
+}
+const B={1:{food:[130000,230000],snack:[35000,55000],park:[3000,8000]},2:{food:[65000,90000],snack:[30000,45000],park:[1000,5000]},3:{food:[65000,80000],snack:[25000,35000],park:[1000,5000]}};
+const mid=a=>(a[0]+a[1])/2,won=v=>Math.round(v/1000)*1000;
+function renderMoney(){
+  $('#seg2').innerHTML=segHtml();
+  const b=B[cur],eff=+$('#eff').value,fu=+$('#fuel').value;
+  $('#effo').textContent=eff+'km/L';$('#fuelo').textContent=fu.toLocaleString()+'원';
+  const r=[['식비',mid(b.food)],['카페·간식',mid(b.snack)],['입장료',0],['주차비',mid(b.park)],['유류비',620/eff*fu],['통행료',32000]];
+  const t=r.reduce((s,x)=>s+x[1],0),mx=Math.max(...r.map(x=>x[1]));
+  $('#tot').textContent='약 '+(won(t)/10000).toFixed(1).replace('.0','')+'만원';
+  $('#pp').textContent=C[cur].n+' 코스 · 1인 약 '+(won(t/2)/10000).toFixed(1).replace('.0','')+'만원';
+  $('#rows').innerHTML=r.map(x=>`<div class="row"><span>${x[0]}</span><div class="bar"><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i></div><b>${won(x[1]).toLocaleString()}원</b></div>`).join('');
+}
+function renderAlt(){$('#alts').innerHTML=A.map(a=>`<div class="alt"><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('')}
+function renderCheck(){
+  $('#cl').innerHTML=K.map(k=>`<li><label><input type="checkbox" id="ck-${k[0]}" data-k="${k[0]}"${chk[k[0]]?' checked':''}><span>${k[1]}<small>${k[2]}</small></span></label></li>`).join('');
+  const n=K.filter(k=>chk[k[0]]).length;$('#pbar').style.width=(n/K.length*100)+'%';$('#ptxt').textContent=n+' / '+K.length;
+}
+const views=['course','food','money','plan-b','check'];
+function show(v){if(!views.includes(v))v='course';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));}
+function route(){show(location.hash.slice(1))}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.v){if(location.hash!=='#'+t.dataset.v)location.hash=t.dataset.v;else show(t.dataset.v);const tb=document.querySelector('.tabs');const y=innerWidth>=760?tb.offsetTop:0;if(scrollY>y)window.scrollTo({top:y})}
+  if(t.dataset.c){cur=+t.dataset.c;store.set('course',cur);renderCourse();renderMoney()}
+  if(t.dataset.f){ff=t.dataset.f;renderFood()}
+  if(t.id==='tog'){const o=$('#totc').classList.toggle('open');t.textContent=o?'항목 접기':'항목별 보기'}
+  if(t.id==='reset'){chk={};store.set('chk',chk);renderCheck()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.d){done[t.dataset.d]=t.checked;store.set('done',done);t.closest('.stop').classList.toggle('ok',t.checked)}
+  if(t.dataset.k){chk[t.dataset.k]=t.checked;store.set('chk',chk);renderCheck()}
+});
+['eff','fuel'].forEach(id=>$('#'+id).addEventListener('input',renderMoney));
+window.addEventListener('hashchange',route);
+
+const now=new Date(),trip=new Date(2026,11,11),dd=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-trip)/864e5);
+$('#dday').textContent=dd<0?'D'+dd:dd===0?'오늘 출발!':'여행 끝';
+
+
+renderCourse();renderFood();renderMoney();renderAlt();renderCheck();route();
+}
+</script>
+
+
+</body></html>
